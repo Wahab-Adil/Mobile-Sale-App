@@ -1,35 +1,32 @@
-import React, { useEffect, useState } from "react";
-import { SpinnerImg } from "../../loader/Loader";
-import "./productList.scss";
-import { FaEdit, FaTrashAlt, FaStore } from "react-icons/fa";
-import { FcAddDatabase } from "react-icons/fc";
-import { BsCart2 } from "react-icons/bs";
-import { AiOutlineEye } from "react-icons/ai";
-import Search from "../../search/Search";
-import { useDispatch, useSelector } from "react-redux";
+import React, { useEffect, useState } from 'react';
+import { SpinnerImg } from '../../loader/Loader';
+import './productList.scss';
+import { FaEdit, FaTrashAlt, FaStore } from 'react-icons/fa';
+import { FcAddDatabase } from 'react-icons/fc';
+import { BsCart2 } from 'react-icons/bs';
+import { AiOutlineEye } from 'react-icons/ai';
+import Search from '../../search/Search';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   FILTER_PRODUCTS,
   selectFilteredPoducts,
-} from "../../../redux/features/product/filterSlice";
-import ReactPaginate from "react-paginate";
-import { confirmAlert } from "react-confirm-alert";
-import "react-confirm-alert/src/react-confirm-alert.css";
-import {
-  deleteProduct,
-  getProducts,
-} from "../../../redux/features/product/productSlice";
-import { Link } from "react-router-dom";
+} from '../../../redux/features/product/filterSlice';
+import ReactPaginate from 'react-paginate';
+import { confirmAlert } from 'react-confirm-alert';
+import 'react-confirm-alert/src/react-confirm-alert.css';
+import { deleteProduct, getProducts } from '../../../redux/features/product/productSlice';
+import { Link } from 'react-router-dom';
 const productIcon = <BsCart2 size={30} color="blue" />;
 
 const ProductList = ({ products, isLoading }) => {
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
   const filteredProducts = useSelector(selectFilteredPoducts);
 
   const dispatch = useDispatch();
 
   const shortenText = (text, n) => {
     if (text.length > n) {
-      const shortenedText = text.substring(0, n).concat("...");
+      const shortenedText = text.substring(0, n).concat('...');
       return shortenedText;
     }
     return text;
@@ -43,15 +40,15 @@ const ProductList = ({ products, isLoading }) => {
 
   const confirmDelete = (id) => {
     confirmAlert({
-      title: "Delete Product",
-      message: "Are you sure you want to delete this product.",
+      title: 'Delete Product',
+      message: 'Are you sure you want to delete this product.',
       buttons: [
         {
-          label: "Delete",
+          label: 'Delete',
           onClick: () => delProduct(id),
         },
         {
-          label: "Cancel",
+          label: 'Cancel',
           // onClick: () => alert('Click No')
         },
       ],
@@ -87,18 +84,15 @@ const ProductList = ({ products, isLoading }) => {
       <div className="table">
         <div className="--flex-between --flex-dir-column">
           <span>
-            <h3>Product List</h3>
+            <h3 className="--text-2xl">Product List</h3>
           </span>
           <span title="Add">
             <Link to={`/add-product`}>
-              <FcAddDatabase size={40} color={"green"} />
+              <FcAddDatabase size={40} color={'green'} />
             </Link>
           </span>
           <span>
-            <Search
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+            <Search value={search} onChange={(e) => setSearch(e.target.value)} />
           </span>
         </div>
 
@@ -106,33 +100,28 @@ const ProductList = ({ products, isLoading }) => {
 
         <div className="table">
           {!isLoading && products.length === 0 ? (
-            <p>-- No product found, please add a product...</p>
+            <p className="--text-xs  --fw-thin --text-center">
+              -- No product found, please add a product...
+            </p>
           ) : (
             <table>
               <thead>
                 <tr>
-                  <th>s/n</th>
-                  <th>Name</th>
-                  <th>Category</th>
-                  <th>Purchase</th>
-                  <th>Sale</th>
-                  <th>Quantity</th>
-                  <th>Purchase Price Total</th>
-                  <th>Sale Price Total</th>
-                  <th>Action</th>
+                  <th className="--label-md">s/n</th>
+                  <th className="--label-md">Name</th>
+                  <th className="--label-md">Category</th>
+                  <th className="--label-md">Purchase</th>
+                  <th className="--label-md">Sale</th>
+                  <th className="--label-md">Quantity</th>
+                  <th className="--label-md">Purchase Price Total</th>
+                  <th className="--label-md">Sale Price Total</th>
+                  <th className="--label-md">Action</th>
                 </tr>
               </thead>
 
               <tbody>
                 {currentItems.map((product, index) => {
-                  const {
-                    _id,
-                    name,
-                    category,
-                    purchasePrice,
-                    salePrice,
-                    quantity,
-                  } = product;
+                  const { _id, name, category, purchasePrice, salePrice, quantity } = product;
                   return (
                     <tr key={_id}>
                       <td>{index + 1}</td>
@@ -155,24 +144,20 @@ const ProductList = ({ products, isLoading }) => {
                         &#1547;
                         {salePrice * quantity}
                       </td>
-                      <td style={{ textAlign: "center" }} className="icons">
+                      <td style={{ textAlign: 'center' }} className="icons">
                         <span title="view">
                           <Link to={`/product-detail/${_id}`}>
-                            <AiOutlineEye size={25} color={"purple"} />
+                            <AiOutlineEye size={25} color={'purple'} />
                           </Link>
                         </span>
                         <span title="edit">
                           <Link to={`/edit-product/${_id}`}>
-                            <FaEdit size={20} color={"green"} />
+                            <FaEdit size={20} color={'green'} />
                           </Link>
                         </span>
 
                         <span title="delete">
-                          <FaTrashAlt
-                            size={20}
-                            color={"red"}
-                            onClick={() => confirmDelete(_id)}
-                          />
+                          <FaTrashAlt size={20} color={'red'} onClick={() => confirmDelete(_id)} />
                         </span>
                         <span title="sale">
                           <Link to={`/sale-product/${_id}`}>{productIcon}</Link>
@@ -185,6 +170,7 @@ const ProductList = ({ products, isLoading }) => {
             </table>
           )}
         </div>
+
         <ReactPaginate
           breakLabel="..."
           nextLabel="Next"

@@ -1,28 +1,26 @@
-import React, { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
-import useRedirectLoggedOutUser from "../../../customHook/useRedirectLoggedOutUser";
-import { selectIsLoggedIn } from "../../../redux/features/auth/authSlice";
-import { getProduct } from "../../../redux/features/product/productSlice";
-import Card from "../../card/Card";
-import { SpinnerImg } from "../../loader/Loader";
-import "./ProductDetail.scss";
-import DOMPurify from "dompurify";
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useParams } from 'react-router-dom';
+import useRedirectLoggedOutUser from '../../../customHook/useRedirectLoggedOutUser';
+import { selectIsLoggedIn } from '../../../redux/features/auth/authSlice';
+import { getProduct } from '../../../redux/features/product/productSlice';
+import Card from '../../card/Card';
+import { SpinnerImg } from '../../loader/Loader';
+import './ProductDetail.scss';
+import DOMPurify from 'dompurify';
 
 const ProductDetail = () => {
-  useRedirectLoggedOutUser("/login");
+  useRedirectLoggedOutUser('/login');
   const dispatch = useDispatch();
 
   const { id } = useParams();
 
   const isLoggedIn = useSelector(selectIsLoggedIn);
-  const { product, isLoading, isError, message } = useSelector(
-    (state) => state.product
-  );
+  const { product, isLoading, isError, message } = useSelector((state) => state.product);
 
   const stockStatus = (quantity) => {
     if (quantity <= 0) {
-      return <span className="--color-danger">Out Of Stock</span>;
+      return <span className="--color-accent">Out Of Stock</span>;
     }
     return <span className="--color-success">In Stock</span>;
   };
@@ -46,13 +44,13 @@ const ProductDetail = () => {
           <div className="detail">
             <div className="product-details-box">
               <h4>
-                Date:{" "}
-                {product.createdAt.toLocaleString("en-US", {
-                  timeZone: "UTC",
-                  day: "2-digit",
-                  hourCycle: "h23",
-                  year: "numeric",
-                  month: "2-digit",
+                Date:{' '}
+                {product.createdAt.toLocaleString('en-US', {
+                  timeZone: 'UTC',
+                  day: '2-digit',
+                  hourCycle: 'h23',
+                  year: 'numeric',
+                  month: '2-digit',
                 })}
               </h4>
             </div>

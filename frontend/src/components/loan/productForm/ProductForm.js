@@ -1,20 +1,14 @@
-import React from "react";
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
-import Card from "../../card/Card";
+import React from 'react';
+import ReactQuill from 'react-quill-new';
+import 'react-quill-new/dist/quill.snow.css';
+import Card from '../../card/Card';
 
-import "./ProductForm.scss";
+import './ProductForm.scss';
 
-const ProductForm = ({
-  product,
-  description,
-  setDescription,
-  handleInputChange,
-  saveProduct,
-}) => {
+const ProductForm = ({ product, description, setDescription, handleInputChange, saveProduct }) => {
   return (
     <div className="add-product">
-      <Card cardClass={"card"}>
+      <Card cardClass={'card'}>
         <form onSubmit={saveProduct}>
           <label>To:</label>
           <input
@@ -39,7 +33,7 @@ const ProductForm = ({
             name="paid"
             value={product?.paid}
             onChange={handleInputChange}
-          />{" "}
+          />{' '}
           <label>Recieved:</label>
           <input
             type="number"
@@ -47,7 +41,7 @@ const ProductForm = ({
             name="recieved"
             value={product?.recieved}
             onChange={handleInputChange}
-          />{" "}
+          />{' '}
           <label>Date:</label>
           <input
             type="date"
@@ -77,39 +71,34 @@ const ProductForm = ({
 
 ProductForm.modules = {
   toolbar: [
-    [{ header: "1" }, { header: "2" }, { font: [] }],
+    [{ header: '1' }, { header: '2' }, { font: [] }],
     [{ size: [] }],
-    ["bold", "italic", "underline", "strike", "blockquote"],
+    ['bold', 'italic', 'underline', 'strike', 'blockquote'],
     [{ align: [] }],
     [{ color: [] }, { background: [] }],
-    [
-      { list: "ordered" },
-      { list: "bullet" },
-      { indent: "-1" },
-      { indent: "+1" },
-    ],
-    ["clean"],
+    [{ list: 'ordered' }, { list: 'bullet' }, { indent: '-1' }, { indent: '+1' }],
+    ['clean'],
   ],
 };
 ProductForm.formats = [
-  "header",
-  "font",
-  "size",
-  "bold",
-  "italic",
-  "underline",
-  "strike",
-  "blockquote",
-  "color",
-  "background",
-  "list",
-  "bullet",
-  "indent",
-  "link",
-  "video",
-  "image",
-  "code-block",
-  "align",
+  'header',
+  'font',
+  'size',
+  'bold',
+  'italic',
+  'underline',
+  'strike',
+  'blockquote',
+  'color',
+  'background',
+  'list',
+  'bullet',
+  'indent',
+  'link',
+  'video',
+  'image',
+  'code-block',
+  'align',
 ];
 
 export default ProductForm;

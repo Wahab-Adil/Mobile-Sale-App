@@ -1,10 +1,13 @@
+// =============================================
+// Profile – Updated to new design tokens
+// =============================================
+
 .profile {
   .card {
     max-width: 700px;
     display: flex;
     justify-content: flex-start;
-
-    padding: 1rem 0;
+    padding: calc(var(--space-base) * 1) 0; // 8px top/bottom (was 1rem ~10px)
 
     span.profile-photo {
       text-align: center;
@@ -13,19 +16,22 @@
     img {
       width: 100%;
       max-width: 350px;
-      padding-right: 1rem;
-      padding-left: 1rem;
+      padding-right: calc(var(--space-base) * 1); // 8px (was 1rem)
+      padding-left: calc(var(--space-base) * 1);
     }
+
     span.profile-data {
-      margin: 0 1rem;
+      margin: 0 calc(var(--space-base) * 2); // 16px (was 1rem)
     }
+
     span.profile-data > * {
-      border-top: 1px solid #ccc;
+      border-top: 1px solid var(--color-border); // #DFD9CE (was #ccc)
       padding: 5px 0;
     }
   }
 }
 
+// Responsive – keep the photo centered on small screens
 @media screen and (max-width: 600px) {
   span.profile-photo {
     margin: auto;

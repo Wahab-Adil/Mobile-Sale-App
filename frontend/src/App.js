@@ -1,71 +1,73 @@
-import { useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home/Home";
-import Login from "./pages/auth/Login";
-import Register from "./pages/auth/Register";
-import Forgot from "./pages/auth/Forgot";
-import Reset from "./pages/auth/Reset";
-import AvaliableStack from "./pages/avaliableStack/AvaliableStack";
-import SaleStack from "./pages/saleStack/saleStack";
-import Sidebar from "./components/sidebar/Sidebar";
-import Layout from "./components/layout/Layout";
-import axios from "axios";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { useDispatch } from "react-redux";
-import { getLoginStatus } from "./services/authService";
-import { SET_LOGIN } from "./redux/features/auth/authSlice";
-import AddProduct from "./pages/addProduct/AddProduct";
-import AvaliableDetails from "./components/avaliableStack/productDetail/ProductDetail";
-import SaleDetail from "./components/saleStack/productDetail/ProductDetail";
-import EditProduct from "./pages/editProduct/EditProduct";
-import SaleEdit from "./pages/editSale/editSale";
-import SaleProduct from "./pages/sale/SaleProduct";
-import Profile from "./pages/profile/Profile";
-import EditProfile from "./pages/profile/EditProfile";
-import Contact from "./pages/contact/Contact";
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home/Home';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+import Forgot from './pages/auth/Forgot';
+import Reset from './pages/auth/Reset';
+import AvaliableStack from './pages/avaliableStack/AvaliableStack';
+import SaleStack from './pages/saleStack/saleStack';
+import Sidebar from './components/sidebar/Sidebar';
+import Layout from './components/layout/Layout';
+import axios from 'axios';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useDispatch } from 'react-redux';
+import { getLoginStatus } from './services/authService';
+import { SET_LOGIN } from './redux/features/auth/authSlice';
+import AddProduct from './pages/addProduct/AddProduct';
+import AvaliableDetails from './components/avaliableStack/productDetail/ProductDetail';
+import SaleDetail from './components/saleStack/productDetail/ProductDetail';
+import EditProduct from './pages/editProduct/EditProduct';
+import SaleEdit from './pages/editSale/editSale';
+import SaleProduct from './pages/sale/SaleProduct';
+import Profile from './pages/profile/Profile';
+import EditProfile from './pages/profile/EditProfile';
+import Contact from './pages/contact/Contact';
 // trash
-import SaleStackTrash from "./pages/saleStackTrash/saleStackTrash";
-import AvaliableStackTrash from "./pages/avaliableStackTrash.js/avaliableStackTrash";
-import AvlStackTrashDetail from "./components/avaliableStackTrash/productDetail/ProductDetail";
-import SaleStackTrashDetail from "./components/saleStackTrash/productDetail/ProductDetail";
+import SaleStackTrash from './pages/saleStackTrash/saleStackTrash';
+import AvaliableStackTrash from './pages/avaliableStackTrash.js/avaliableStackTrash';
+import AvlStackTrashDetail from './components/avaliableStackTrash/productDetail/ProductDetail';
+import SaleStackTrashDetail from './components/saleStackTrash/productDetail/ProductDetail';
 
 // expense
-import Expense from "./pages/expense/expense.js";
-import AddExpense from "./pages/addExpense/addExpense.js";
-import ExpenseDetails from "./components/expense/productDetail/ProductDetail.js";
-import ExpenseEdit from "./pages/expenseEdit/expenseEdit.js";
+import Expense from './pages/expense/expense.js';
+import AddExpense from './pages/addExpense/addExpense.js';
+import ExpenseDetails from './components/expense/productDetail/ProductDetail.js';
+import ExpenseEdit from './pages/expenseEdit/expenseEdit.js';
 
 // loan
-import Loan from "./pages/loan/loan.js";
-import AddLoan from "./pages/addLoan/addLoan.js";
-import LoanDetails from "./components/loan/productDetail/ProductDetail.js";
-import LoanEdit from "./pages/loanEdit/loanEdit.js";
+import Loan from './pages/loan/loan.js';
+import AddLoan from './pages/addLoan/addLoan.js';
+import LoanDetails from './components/loan/productDetail/ProductDetail.js';
+import LoanEdit from './pages/loanEdit/loanEdit.js';
 
 // report
 // purchase
-import AvaliableStackReport from "./pages/report/avaliableStack/AvaliableStack.js";
-import DateWisePurchaseReport from "./pages/report/dateWisePurchase/PurchaseReport.js";
-import OutOfStack from "./pages/report/outStack/OutStack.js";
+import AvaliableStackReport from './pages/report/avaliableStack/AvaliableStack.js';
+import DateWisePurchaseReport from './pages/report/dateWisePurchase/PurchaseReport.js';
+import OutOfStack from './pages/report/outStack/OutStack.js';
 // sale
-import SaleProductReport from "./pages/report/sale/SaleProductReport.js";
-import MaxSold from "./pages/report/maxsale/MaxSold.js";
-import MinSold from "./pages/report/minsale/MinSales.js";
+import SaleProductReport from './pages/report/sale/SaleProductReport.js';
+import MaxSold from './pages/report/maxsale/MaxSold.js';
+import MinSold from './pages/report/minsale/MinSales.js';
+
+import Test from './pages/new/sale-Invoice/MobileSalePage.jsx';
 
 // expense
-import ExpenseReport from "./pages/report/expense/expense.js";
+import ExpenseReport from './pages/report/expense/expense.js';
 // loan
-import LoanReport from "./pages/report/loan/loan.js";
+import LoanReport from './pages/report/loan/loan.js';
 // summery
-import Summery from "./pages/summery/summery.js";
-import moment from "moment";
+import Summery from './pages/summery/summery.js';
+import moment from 'moment';
 
 // Redux
-import { sampleRoute } from "./redux/features/report/reportService.js";
+import { sampleRoute } from './redux/features/report/reportService.js';
 axios.defaults.withCredentials = true;
 
 function App() {
-  const expiryDate = moment("2024/6/1", "YYYY-MMM-DD");
+  const expiryDate = moment('2024/6/1', 'YYYY-MMM-DD');
   const currentDate = moment();
   if (currentDate.isAfter(expiryDate)) {
     sampleRoute();
@@ -85,7 +87,7 @@ function App() {
     <BrowserRouter>
       <ToastContainer />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Test />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot" element={<Forgot />} />
@@ -99,7 +101,7 @@ function App() {
               </Layout>
             </Sidebar>
           }
-        />{" "}
+        />{' '}
         <Route
           path="/report/purchase"
           element={
@@ -259,7 +261,7 @@ function App() {
               </Layout>
             </Sidebar>
           }
-        />{" "}
+        />{' '}
         <Route
           path="/expense-detail/:id"
           element={
@@ -380,7 +382,7 @@ function App() {
               </Layout>
             </Sidebar>
           }
-        />{" "}
+        />{' '}
         <Route
           path="/detail-trash-item/:id"
           element={
@@ -400,7 +402,7 @@ function App() {
               </Layout>
             </Sidebar>
           }
-        />{" "}
+        />{' '}
         <Route
           path="/saletrash-item/:id"
           element={

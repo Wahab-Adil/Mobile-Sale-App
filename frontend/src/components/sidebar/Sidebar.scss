@@ -1,11 +1,17 @@
+// =============================================
+// Sidebar – Updated to new design tokens
+// =============================================
+
 .layout {
   display: flex;
 }
+
 main {
   width: 100%;
-  // padding: 20px;
-  color: #ccc;
+  // padding: 20px; // kept as is
+  color: var(--color-text-secondary); // was #ccc → now text-secondary (#4B5563)
 }
+
 .sidebar {
   position: fixed;
   top: 0;
@@ -15,23 +21,26 @@ main {
   flex-shrink: 0;
   background-color: var(--color-white);
   overflow: auto;
-  color: var(-color-dark);
+  color: var(--color-text-primary); // was var(-color-dark) (typo) → use text-primary
   transition: all 0.5s;
 }
 
+// Top section with logo and toggle
 .top_section {
   display: flex;
   align-items: center;
-  padding: 10px 15px;
-  // border-bottom: 2px solid #ccc;
+  padding: calc(var(--space-base) * 1.25) calc(var(--space-base) * 1.875); // ~10px 15px
+  // border-bottom: 2px solid #ccc; // removed
   transition: all 0.5s;
-  background-color: var(--dark-blue);
+  background-color: var(--color-text-primary); // dark (#111827) instead of --dark-blue
   height: 70px;
 }
+
 .logo {
   font-size: 30px;
   color: var(--color-white);
 }
+
 .bars {
   display: flex;
   font-size: 25px;
@@ -39,13 +48,14 @@ main {
   cursor: pointer;
   color: var(--color-white);
   transition: all 0.3s;
+
+  &:hover {
+    color: var(--color-primary);
+    font-size: 27px;
+  }
 }
 
-.bars:hover {
-  color: var(--color-primary);
-  font-size: 27px;
-}
-
+// Sidebar item – parent
 .sidebar-item {
   padding: 0.75em 1em;
   display: block;
@@ -56,90 +66,98 @@ main {
 }
 
 .s-parent {
-  border-bottom: 2px solid #ccc;
+  border-bottom: 2px solid var(--color-border); // was #ccc
 }
 
 .sidebar-item:hover {
-  background-color: #eee;
+  background-color: var(--color-grey-light); // was #eee → use background token (#F4F2EC)
 }
 
+// Title row
 .sidebar-title {
   display: flex;
   font-size: 1.2em;
   justify-content: space-between;
   align-items: center;
+
+  span {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 12px;
+    transition: all 0.5s;
+    font-size: 1.6rem;
+
+    .icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 1.5em;
+      font-size: 25px;
+    }
+  }
+
+  .arrow-icon {
+    cursor: pointer;
+    transition: all 0.5s;
+  }
 }
 
-.sidebar-title span {
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 12px;
-  transition: all 0.5s;
-  font-size: 1.6rem;
-}
-
-.sidebar-title span .icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 1.5em;
-  font-size: 25px;
-}
-
-.sidebar-title .arrow-icon {
-  cursor: pointer;
-  transition: all 0.5s;
-}
-
+// Open state – rotate arrow
 .sidebar-item.open > .sidebar-title .arrow-icon {
   transform: rotate(90deg);
 }
 
+// Collapsible content
 .sidebar-content {
   padding-top: 0.25em;
   height: 0;
   overflow: hidden;
 }
+
 .sidebar-item.open > .sidebar-content {
   height: auto;
 }
 
+// Child items
 .s-child {
-  border: 1px solid #ccc;
-  border-radius: 3px;
+  border: 1px solid var(--color-border); // was #ccc
+  border-radius: var(--radius-control); // 18px (was 3px – now consistent)
   margin-top: 5px;
+
+  &:hover {
+    border: 1px solid var(--color-primary); // was --light-blue → use primary
+  }
 }
 
-.s-child:hover {
-  border: 1px solid var(--light-blue);
-}
-
+// Global anchor
 a {
-  color: var(--colo-dark);
+  color: var(--color-text-primary); // was var(--colo-dark) (typo) → use text-primary
   text-decoration: none;
   transition: all 0.2s;
 }
 
+// Active state
 .active {
   color: var(--color-primary);
   display: block;
   position: relative;
   width: 100%;
   height: auto;
-  background-color: #eee;
+  background-color: var(--color-grey-light); // was #eee → use background
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 100%;
+    right: 0;
+    top: 0;
+    background-color: var(--color-primary); // was --light-blue → use primary
+  }
 }
 
-.active::after {
-  content: "";
-  position: absolute;
-  width: 5px;
-  height: 100%;
-  right: 0;
-  top: 0;
-  background-color: var(--light-blue);
-}
-
+// Nested sublink (adjust indentation)
 .sublink .sidebar-item .sidebar-title {
   padding-left: 40px;
 }

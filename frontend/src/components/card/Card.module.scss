@@ -1,6 +1,11 @@
 .card {
-  border: 1px solid transparent;
-  border-radius: 5px;
+  // Use surface background and subtle border as per design doc
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card); // 40px (replaces 5px/10px)
   box-shadow: var(--box-shadow);
   overflow: hidden;
+  position: relative;
+  margin: calc(var(--space-base) * 1.25); // 10px (1.25 × 8px)
+  // Duplicate border-radius removed
 }

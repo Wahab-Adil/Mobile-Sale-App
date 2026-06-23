@@ -1,10 +1,10 @@
-import React, { useEffect } from "react";
-import "./ProductSummary.scss";
-import { AiFillDollarCircle } from "react-icons/ai";
-import { BsCart4, BsCartX } from "react-icons/bs";
-import { BiCategory } from "react-icons/bi";
-import InfoBox from "../../infoBox/InfoBox";
-import { useDispatch, useSelector } from "react-redux";
+import React, { useEffect } from 'react';
+import './ProductSummary.scss';
+import { AiFillDollarCircle } from 'react-icons/ai';
+import { BsCart4, BsCartX } from 'react-icons/bs';
+import { BiCategory } from 'react-icons/bi';
+import InfoBox from '../../infoBox/InfoBox';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   CALC_CATEGORY,
   CALC_OUTOFSTOCK,
@@ -12,7 +12,7 @@ import {
   selectCategory,
   selectOutOfStock,
   selectTotalStoreValue,
-} from "../../../redux/features/product/productSlice";
+} from '../../../redux/features/product/productSlice';
 
 // Icons
 const earningIcon = <AiFillDollarCircle size={40} color="#fff" />;
@@ -22,7 +22,7 @@ const outOfStockIcon = <BsCartX size={40} color="#fff" />;
 
 // Format Amount
 export const formatNumbers = (x) => {
-  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 };
 
 const ProductSummary = ({ products }) => {
@@ -39,31 +39,27 @@ const ProductSummary = ({ products }) => {
 
   return (
     <div className="product-summary">
-      <h3 style={{ textAlign: "center" }} className="--mt">
+      <h3 style={{ textAlign: 'center' }} className="--mt --text-lg --text-dark --fw-thin">
         Avaliable Stack Statistics
       </h3>
-      <div className="info-summary">
+      <div className="info-summary --radius-card">
         <InfoBox
           icon={productIcon}
-          title={"Total Products"}
+          title={'Total Products'}
           count={products.length}
           bgColor="card1"
+          className=""
         />
         <InfoBox
           icon={earningIcon}
-          title={"Store Value"}
+          title={'Store Value'}
           count={`$${formatNumbers(totalStoreValue.toFixed(2))}  `}
           bgColor="card2"
         />
-        <InfoBox
-          icon={outOfStockIcon}
-          title={"Out of Stock"}
-          count={outOfStock}
-          bgColor="card3"
-        />
+        <InfoBox icon={outOfStockIcon} title={'Out of Stock'} count={outOfStock} bgColor="card3" />
         <InfoBox
           icon={categoryIcon}
-          title={"All Categories"}
+          title={'All Categories'}
           count={category.length}
           bgColor="card4"
         />

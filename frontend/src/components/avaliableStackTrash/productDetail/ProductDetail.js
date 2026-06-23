@@ -1,17 +1,17 @@
-import React, { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
-import useRedirectLoggedOutUser from "../../../customHook/useRedirectLoggedOutUser";
-import { selectIsLoggedIn } from "../../../redux/features/auth/authSlice";
-import { getSingleTrashItemFun } from "../../../redux/features/avaliableStackTrash/avaliableStackTrashSlice";
-import Card from "../../card/Card";
-import { SpinnerImg } from "../../loader/Loader";
-import "./ProductDetail.scss";
-import DOMPurify from "dompurify";
-import moment from "moment";
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useParams } from 'react-router-dom';
+import useRedirectLoggedOutUser from '../../../customHook/useRedirectLoggedOutUser';
+import { selectIsLoggedIn } from '../../../redux/features/auth/authSlice';
+import { getSingleTrashItemFun } from '../../../redux/features/avaliableStackTrash/avaliableStackTrashSlice';
+import Card from '../../card/Card';
+import { SpinnerImg } from '../../loader/Loader';
+import './ProductDetail.scss';
+import DOMPurify from 'dompurify';
+import moment from 'moment';
 
 const ProductDetail = () => {
-  useRedirectLoggedOutUser("/login");
+  useRedirectLoggedOutUser('/login');
   const dispatch = useDispatch();
 
   const { id } = useParams();
@@ -23,7 +23,7 @@ const ProductDetail = () => {
 
   const stockStatus = (quantity) => {
     if (quantity <= 0) {
-      return <span className="--color-danger">Out Of Stock</span>;
+      return <span className="--color-accent">Out Of Stock</span>;
     }
     return <span className="--color-success">In Stock</span>;
   };
@@ -46,12 +46,7 @@ const ProductDetail = () => {
         {trashItem && (
           <div className="detail">
             <div className="trashItem-details-box">
-              <h4>
-                Date:{" "}
-                {moment(trashItem.createdAt.toLocaleString()).format(
-                  "MMM Do YY"
-                )}
-              </h4>
+              <h4>Date: {moment(trashItem.createdAt.toLocaleString()).format('MMM Do YY')}</h4>
             </div>
             <Card cardClass="group">
               {trashItem?.image?.path ? (

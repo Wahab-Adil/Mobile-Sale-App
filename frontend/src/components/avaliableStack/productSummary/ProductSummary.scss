@@ -1,5 +1,6 @@
 .product-summary {
   width: 100%;
+
   .info-summary {
     display: flex;
     flex-wrap: wrap;
@@ -7,10 +8,9 @@
 }
 
 .card {
-  border: 1px solid #ccc;
-  // border-bottom: 3px solid var(--light-blue);
-  padding: 5px;
-  background-color: #f5f6fa;
+  border: 1px solid var(--color-border);
+  padding: calc(var(--space-base) * 0.625);
+  background-color: var(--color-background);
 }
 
 .card1 {

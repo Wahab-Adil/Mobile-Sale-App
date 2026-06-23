@@ -1,10 +1,14 @@
-/* Loading */
+// =============================================
+// Loading Overlay – Updated to new design tokens
+// =============================================
+
 .wrapper {
   position: fixed;
   width: 100vw;
   height: 100vh;
+  // Overlay background – consider adding an overlay color token later
   background-color: rgba(0, 0, 0, 0.7);
-  z-index: 9;
+  z-index: 9; // Could be moved to a z-index variable if needed
 }
 
 .loader {
@@ -12,5 +16,5 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  z-index: 999;
+  z-index: 999; // Higher than wrapper
 }

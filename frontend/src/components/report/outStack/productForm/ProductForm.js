@@ -1,9 +1,9 @@
-import React from "react";
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
-import Card from "../../card/Card";
+import React from 'react';
+import ReactQuill from 'react-quill-new';
+import 'react-quill-new/dist/quill.snow.css';
+import Card from '../../card/Card';
 
-import "./ProductForm.scss";
+import './ProductForm.scss';
 
 const ProductForm = ({
   product,
@@ -17,23 +17,17 @@ const ProductForm = ({
 }) => {
   return (
     <div className="add-product">
-      <Card cardClass={"card"}>
+      <Card cardClass={'card'}>
         <form onSubmit={saveProduct} encType="multipart/form-data">
-          <Card cardClass={"group"}>
+          <Card cardClass={'group'}>
             <label>Product Image</label>
 
-            <input
-              type="file"
-              name="image"
-              onChange={(e) => handleImageChange(e)}
-            />
+            <input type="file" name="image" onChange={(e) => handleImageChange(e)} />
 
             <div className="image-preview">
               <img
                 src={
-                  imagePreview
-                    ? imagePreview
-                    : `http://localhost:5000/${product?.image?.filename}`
+                  imagePreview ? imagePreview : `http://localhost:5000/${product?.image?.filename}`
                 }
                 alt="product"
               />
@@ -120,39 +114,34 @@ const ProductForm = ({
 
 ProductForm.modules = {
   toolbar: [
-    [{ header: "1" }, { header: "2" }, { font: [] }],
+    [{ header: '1' }, { header: '2' }, { font: [] }],
     [{ size: [] }],
-    ["bold", "italic", "underline", "strike", "blockquote"],
+    ['bold', 'italic', 'underline', 'strike', 'blockquote'],
     [{ align: [] }],
     [{ color: [] }, { background: [] }],
-    [
-      { list: "ordered" },
-      { list: "bullet" },
-      { indent: "-1" },
-      { indent: "+1" },
-    ],
-    ["clean"],
+    [{ list: 'ordered' }, { list: 'bullet' }, { indent: '-1' }, { indent: '+1' }],
+    ['clean'],
   ],
 };
 ProductForm.formats = [
-  "header",
-  "font",
-  "size",
-  "bold",
-  "italic",
-  "underline",
-  "strike",
-  "blockquote",
-  "color",
-  "background",
-  "list",
-  "bullet",
-  "indent",
-  "link",
-  "video",
-  "image",
-  "code-block",
-  "align",
+  'header',
+  'font',
+  'size',
+  'bold',
+  'italic',
+  'underline',
+  'strike',
+  'blockquote',
+  'color',
+  'background',
+  'list',
+  'bullet',
+  'indent',
+  'link',
+  'video',
+  'image',
+  'code-block',
+  'align',
 ];
 
 export default ProductForm;

@@ -1,7 +1,12 @@
+// =============================================
+// Product List – Updated to design tokens
+// =============================================
+
 .product-list {
-  color: #333;
+  color: var(--color-text-primary); // #333 → text-primary
+
   .table {
-    padding: 5px;
+    padding: calc(var(--space-base) * 0.625); // 5px
     width: 100%;
     overflow-x: auto;
 
@@ -13,29 +18,30 @@
     table {
       border-collapse: collapse;
       width: 100%;
-      font-size: 1.4rem;
+      font-size: 1.4rem; // kept as is
 
       thead {
-        border-top: 2px solid var(--light-blue);
-        border-bottom: 2px solid var(--light-blue);
+        border-top: 2px solid var(--color-primary); // was var(--light-blue)
+        border-bottom: 2px solid var(--color-primary);
       }
 
       th {
-        border: 1px solid #eee;
+        border: 1px solid var(--color-grey-light); // was #eee → background token
       }
 
       th,
       td {
         vertical-align: top;
         text-align: left;
-        padding: 8px;
+        padding: calc(var(--space-base) * 1); // 8px
 
         &.icons {
           display: flex;
           justify-content: flex-start;
           align-items: center;
+
           > * {
-            margin-right: 7px;
+            margin-right: calc(var(--space-base) * 0.875); // 7px
             cursor: pointer;
             vertical-align: middle;
             align-self: center;
@@ -44,16 +50,17 @@
       }
 
       tr {
-        border-bottom: 1px solid #ccc;
+        border-bottom: 1px solid var(--color-border); // was #ccc
       }
 
       tr:nth-child(even) {
-        background-color: #fff;
+        background-color: var(--color-white); // was #fff
       }
+
       tbody {
         tr:hover {
           cursor: pointer;
-          background-color: rgba(31, 147, 255, 0.3);
+          background-color: rgba(31, 147, 255, 0.3); // kept as is (semi-transparent blue)
         }
       }
     }
