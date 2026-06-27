@@ -1,51 +1,69 @@
+// =============================================
+// Home & Hero – Updated to new design tokens
+// =============================================
+
 .home {
-  background-color: #030b6b;
+  background-color: var(--color-text-primary); // #111827 – dark, matches new palette
   min-height: 100vh;
 
-  & nav {
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
-    color: #fff;
+  nav {
+    padding-top: calc(var(--space-base) * 3); // 24px
+    padding-bottom: calc(var(--space-base) * 3);
+    color: var(--color-white);
+
     & > .logo {
-      color: #fff;
+      color: var(--color-white);
     }
   }
 }
+
+// Navigation links
 .home-links {
   display: flex;
   justify-content: center;
   align-items: center;
-  & li a {
-    color: #fff;
+
+  li a {
+    color: var(--color-white);
   }
+
   & > * {
-    margin-left: 1rem;
-    color: #fff;
+    margin-left: calc(var(--space-base) * 2); // 16px (was 1rem)
+    color: var(--color-white);
   }
 }
 
+// Hero section – flex row
 .hero {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+// Left text column
 .hero-text {
   width: 50%;
+
   & > * {
-    color: #fff;
-    margin-bottom: 2rem;
+    color: var(--color-white);
+    margin-bottom: calc(var(--space-base) * 4); // 32px (was 2rem)
   }
+
   & > h2 span {
     display: block;
   }
+
   & .hero-buttons a {
-    color: #fff;
+    color: var(--color-white);
   }
 }
+
+// Right image column
 .hero-image {
   width: 50%;
 }
+
+// Responsive – stack on mobile
 @media screen and (max-width: 600px) {
   .hero {
     flex-direction: column;
@@ -60,9 +78,12 @@
     margin: auto;
     text-align: center;
   }
+
   .hero-image {
     width: 100%;
-    &img {
+
+    & img {
+      // fixed selector (was missing space)
       width: 100%;
     }
   }

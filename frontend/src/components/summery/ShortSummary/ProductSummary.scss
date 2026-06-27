@@ -1,27 +1,35 @@
+// =============================================
+// Product Summary – Updated to design tokens
+// =============================================
+
 .product-summary {
   width: 100%;
+
   .info-summary {
     display: flex;
     flex-wrap: wrap;
   }
 }
 
+// Global card – now uses design tokens
+// If this should only apply within .product-summary, move it inside that block.
 .card {
-  border: 1px solid #ccc;
-  // border-bottom: 3px solid var(--light-blue);
-  padding: 5px;
-  background-color: #f5f6fa;
+  border: 1px solid var(--color-border); // was #ccc
+  padding: calc(var(--space-base) * 0.625); // 5px
+  background-color: var(--color-background); // was #f5f6fa (light gray)
+  // border-bottom: 3px solid var(--light-blue); // commented out
 }
 
+// Colored summary cards – keep custom colors
 .card1 {
-  background-color: #b624ff;
+  background-color: #b624ff; // purple
 }
 .card2 {
-  background-color: #32963d;
+  background-color: #32963d; // green
 }
 .card3 {
-  background-color: #c41849;
+  background-color: #c41849; // red
 }
 .card4 {
-  background-color: #03a5fc;
+  background-color: #03a5fc; // blue
 }

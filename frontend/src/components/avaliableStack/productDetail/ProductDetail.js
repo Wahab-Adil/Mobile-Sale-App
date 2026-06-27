@@ -1,29 +1,27 @@
-import React, { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
-import useRedirectLoggedOutUser from "../../../customHook/useRedirectLoggedOutUser";
-import { selectIsLoggedIn } from "../../../redux/features/auth/authSlice";
-import { getProduct } from "../../../redux/features/product/productSlice";
-import Card from "../../card/Card";
-import { SpinnerImg } from "../../loader/Loader";
-import "./ProductDetail.scss";
-import DOMPurify from "dompurify";
-import moment from "moment";
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useParams } from 'react-router-dom';
+import useRedirectLoggedOutUser from '../../../customHook/useRedirectLoggedOutUser';
+import { selectIsLoggedIn } from '../../../redux/features/auth/authSlice';
+import { getProduct } from '../../../redux/features/product/productSlice';
+import Card from '../../card/Card';
+import { SpinnerImg } from '../../loader/Loader';
+import './ProductDetail.scss';
+import DOMPurify from 'dompurify';
+import moment from 'moment';
 
 const ProductDetail = () => {
-  useRedirectLoggedOutUser("/login");
+  useRedirectLoggedOutUser('/login');
   const dispatch = useDispatch();
 
   const { id } = useParams();
 
   const isLoggedIn = useSelector(selectIsLoggedIn);
-  const { product, isLoading, isError, message } = useSelector(
-    (state) => state.product
-  );
+  const { product, isLoading, isError, message } = useSelector((state) => state.product);
 
   const stockStatus = (quantity) => {
     if (quantity <= 0) {
-      return <span className="--color-danger">Out Of Stock</span>;
+      return <span className="--color-accent">Out Of Stock</span>;
     }
     return <span className="--color-success">In Stock</span>;
   };
@@ -46,7 +44,7 @@ const ProductDetail = () => {
         {product && (
           <div className="detail">
             <div className="product-details-box">
-              <h4>Date: {moment(product.createdAt).format("MMM Do YY")}</h4>
+              <h4>Date: {moment(product.createdAt).format('MMM Do YY')}</h4>
             </div>
             <Card cardClass="group">
               {product?.image?.path ? (

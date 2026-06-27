@@ -1,55 +1,64 @@
+// =============================================
+// Add Product – Updated to design tokens
+// =============================================
+
 .add-product {
-  margin-bottom: 5rem;
+  margin-bottom: calc(var(--space-base) * 10); // 80px (was 5rem)
+
   .card {
     width: 100%;
     max-width: 500px;
-    padding: 1rem;
+    padding: calc(var(--space-base) * 1.25); // 10px (was 1rem)
+    // Inherits global .card styles (surface, border, radius, shadow)
   }
+
   form {
     label {
       display: block;
-      font-size: 1.4rem;
+      font-size: 1.4rem; // kept as-is – no direct token
       font-weight: 500;
-      color: var(--color-dark);
+      color: var(--color-text-primary); // was var(--color-dark)
     }
-    input[type="text"],
-    input[type="number"],
-    input[type="file"],
-    input[type="email"],
+
+    input[type='text'],
+    input[type='number'],
+    input[type='file'],
+    input[type='email'],
     select,
-    input[type="password"] {
+    input[type='password'] {
       display: block;
-      font-size: 1.6rem;
+      font-size: var(--font-body-md-size); // 16px (was 1.6rem)
       font-weight: 300;
-      padding: 1rem;
-      margin: 1rem auto;
+      padding: calc(var(--space-base) * 1.25); // 10px (was 1rem)
+      margin: calc(var(--space-base) * 1.25) auto; // 10px
       width: 100%;
-      border: 1px solid #777;
-      border-radius: 3px;
+      border: 1px solid var(--color-border); // was #777
+      border-radius: var(--radius-control); // 18px (was 3px)
       outline: none;
+      background: var(--color-white);
     }
   }
 }
 
 .group {
-  border: 1px solid var(--dark-blue);
-  padding: 5px;
+  border: 1px solid var(--color-text-primary); // was var(--dark-blue)
+  padding: calc(var(--space-base) * 0.625); // 5px
+  border-radius: var(--radius-control); // optional – adds consistency
 }
 
 .image-preview {
   width: 100%;
   height: 100%;
   max-height: 280px;
-  background: var(--dark-blue);
-  padding: 1rem;
-  border-radius: 3px;
+  background: var(--color-text-primary); // dark background (was var(--dark-blue))
+  padding: calc(var(--space-base) * 1.25); // 10px (was 1rem)
+  border-radius: var(--radius-control); // 18px (was 3px)
   overflow: hidden;
-  // display: none;
   transition: all 0.3s;
-}
 
-.image-preview img {
-  width: 100%;
+  img {
+    width: 100%;
+  }
 }
 
 .image-show {

@@ -1,17 +1,16 @@
-import React, { useState } from "react";
-import styles from "./auth.module.scss";
-import { BiLogIn } from "react-icons/bi";
-import Card from "../../components/card/Card";
-import { Link, useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { toast } from "react-toastify";
-import { loginUser, validateEmail } from "../../services/authService";
-import { SET_LOGIN, SET_NAME } from "../../redux/features/auth/authSlice";
-import Loader from "../../components/loader/Loader";
+import React, { useState } from 'react';
+import styles from './auth.module.scss';
+import Card from '../../components/card/Card';
+import { Link, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { toast } from 'react-toastify';
+import { loginUser, validateEmail } from '../../services/authService';
+import { SET_LOGIN, SET_NAME } from '../../redux/features/auth/authSlice';
+import Loader from '../../components/loader/Loader';
 
 const initialState = {
-  email: "",
-  password: "",
+  email: '',
+  password: '',
 };
 
 const Login = () => {
@@ -30,11 +29,11 @@ const Login = () => {
     e.preventDefault();
 
     if (!email || !password) {
-      return toast.error("All fields are required");
+      return toast.error('All fields are required');
     }
 
     if (!validateEmail(email)) {
-      return toast.error("Please enter a valid email");
+      return toast.error('Please enter a valid email');
     }
 
     const userData = {
@@ -44,10 +43,9 @@ const Login = () => {
     setIsLoading(true);
     try {
       const data = await loginUser(userData);
-      console.log(data);
       await dispatch(SET_LOGIN(true));
       await dispatch(SET_NAME(data.name));
-      navigate("/avaliable");
+      navigate('/avaliable');
       setIsLoading(false);
     } catch (error) {
       setIsLoading(false);
@@ -60,9 +58,8 @@ const Login = () => {
       <Card>
         <div className={styles.form}>
           <div className="--flex-center">
-            <BiLogIn size={35} color="#999" />
+            <img src="/logo.png" alt="logo" width={100} />
           </div>
-          <h2>Login</h2>
 
           <form onSubmit={login}>
             <input
@@ -85,12 +82,20 @@ const Login = () => {
               Login
             </button>
           </form>
-          <Link to="/forgot">Forgot Password</Link>
+          <Link className="--mt2 --text-xs --text-accent" to="/forgot">
+            Forgot Password
+          </Link>
 
           <span className={styles.register}>
-            <Link to="/">Home</Link>
-            <p> &nbsp; Don't have an account? &nbsp;</p>
-            <Link to="/register">Register</Link>
+            <Link className="--text-primary" to="/">
+              Home
+            </Link>
+            <div className="--flex --flex-center">
+              <p className="--text-xs">&nbsp; Don't have an account? &nbsp;</p>
+              <Link className="--text-accent" to="/register">
+                Register
+              </Link>
+            </div>
           </span>
         </div>
       </Card>

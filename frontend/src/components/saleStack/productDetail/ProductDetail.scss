@@ -1,50 +1,65 @@
+// =============================================
+// Product Detail – Updated to design tokens
+// =============================================
+
 .product-detail {
   margin: auto;
-  margin-bottom: 5rem;
+  margin-bottom: calc(var(--space-base) * 10); // 80px (was 5rem)
   width: 100%;
   max-width: 100%;
+
   .card {
     width: 90%;
     margin: auto;
-    padding: 1rem;
+    padding: calc(var(--space-base) * 1.25); // 10px (was 1rem)
+    // Inherits global .card styles (surface, border, radius, shadow)
   }
+
   .product-details--mt {
     text-align: center;
   }
+
   .detail {
     & > * {
-      margin-bottom: 1rem;
+      margin-bottom: calc(var(--space-base) * 1.25); // 10px (was 1rem)
     }
+
     .badge {
-      background-color: var(--color-danger);
-      color: #fff;
-      padding-left: 2px;
-      padding-right: 2px;
-      border-radius: 3px;
+      background-color: var(--color-accent); // was var(--color-danger) → use accent (#EA580C)
+      color: var(--color-white); // was #fff
+      padding-left: calc(var(--space-base) * 0.25); // 2px
+      padding-right: calc(var(--space-base) * 0.25);
+      border-radius: var(--radius-pill); // 9999px – better for badges than 3px
     }
+
     p b {
-      color: var(--dark-blue);
+      color: var(--color-text-primary); // was var(--dark-blue)
     }
   }
 }
 
 .group {
-  border: 1px solid var(--dark-blue);
-  padding: 5px;
+  border: 1px solid var(--color-text-primary); // was var(--dark-blue)
+  padding: calc(var(--space-base) * 0.625); // 5px
+  border-radius: var(--radius-control); // for consistency
 }
+
 .image {
   width: 100%;
   height: 100%;
   background-position: center;
   background-size: contain;
 }
+
 .product-details-date {
-  color: var(--light-blue);
+  color: var(--color-primary); // was var(--light-blue) → use primary (#F97316)
 }
+
 .product-details-box {
   display: flex;
   justify-content: space-evenly;
 }
+
 .dom.sanittize {
   font-weight: bold;
 }

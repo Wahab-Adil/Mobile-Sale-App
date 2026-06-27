@@ -1,19 +1,18 @@
-import React, { useState } from "react";
-import styles from "./auth.module.scss";
-import { TiUserAddOutline } from "react-icons/ti";
-import Card from "../../components/card/Card";
-import { toast } from "react-toastify";
-import { registerUser, validateEmail } from "../../services/authService";
-import { useDispatch } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
-import { SET_LOGIN, SET_NAME } from "../../redux/features/auth/authSlice";
-import Loader from "../../components/loader/Loader";
+import React, { useState } from 'react';
+import styles from './auth.module.scss';
+import Card from '../../components/card/Card';
+import { toast } from 'react-toastify';
+import { registerUser, validateEmail } from '../../services/authService';
+import { useDispatch } from 'react-redux';
+import { Link, useNavigate } from 'react-router-dom';
+import { SET_LOGIN, SET_NAME } from '../../redux/features/auth/authSlice';
+import Loader from '../../components/loader/Loader';
 
 const initialState = {
-  name: "",
-  email: "",
-  password: "",
-  password2: "",
+  name: '',
+  email: '',
+  password: '',
+  password2: '',
 };
 
 const Register = () => {
@@ -32,16 +31,16 @@ const Register = () => {
     e.preventDefault();
 
     if (!name || !email || !password) {
-      return toast.error("All fields are required");
+      return toast.error('All fields are required');
     }
     if (password.length < 6) {
-      return toast.error("Passwords must be up to 6 characters");
+      return toast.error('Passwords must be up to 6 characters');
     }
     if (!validateEmail(email)) {
-      return toast.error("Please enter a valid email");
+      return toast.error('Please enter a valid email');
     }
     if (password !== password2) {
-      return toast.error("Passwords do not match");
+      return toast.error('Passwords do not match');
     }
 
     const userData = {
@@ -55,7 +54,7 @@ const Register = () => {
       // console.log(data);
       await dispatch(SET_LOGIN(true));
       await dispatch(SET_NAME(data.name));
-      navigate("/avaliable");
+      navigate('/avaliable');
       setIsLoading(false);
     } catch (error) {
       setIsLoading(false);
@@ -67,10 +66,9 @@ const Register = () => {
       {isLoading && <Loader />}
       <Card>
         <div className={styles.form}>
-          <div className="--flex-center">
-            <TiUserAddOutline size={35} color="#999" />
+          <div className="--flex --flex-column --flex-center">
+            <img src="/logo.png" alt="logo" width={100} />
           </div>
-          <h2>Register</h2>
 
           <form onSubmit={register}>
             <input
@@ -80,6 +78,7 @@ const Register = () => {
               name="name"
               value={name}
               onChange={handleInputChange}
+              className="--text-xs"
             />
             <input
               type="email"
@@ -105,15 +104,21 @@ const Register = () => {
               value={password2}
               onChange={handleInputChange}
             />
-            <button type="submit" className="--btn --btn-primary --btn-block">
+            <button type="submit" className="--btn --btn-primary --btn-block --btn-lg">
               Register
             </button>
           </form>
 
           <span className={styles.register}>
-            <Link to="/">Home</Link>
-            <p> &nbsp; Already have an account? &nbsp;</p>
-            <Link to="/login">Login</Link>
+            <Link className="--text-primary" to="/">
+              Home
+            </Link>
+            <div className="--flex --flex-center">
+              <p className="--text-xs">&nbsp; Already have an account? &nbsp;</p>
+              <Link className="--text-accent" to="/login">
+                Login
+              </Link>
+            </div>
           </span>
         </div>
       </Card>

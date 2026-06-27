@@ -1,6 +1,6 @@
-import axios from "axios";
+import axios from 'axios';
 
-const BACKEND_URL = "http://localhost:5000";
+const BACKEND_URL = 'http://localhost:5000';
 
 const API_URL = `${BACKEND_URL}/api/products/`;
 
@@ -34,7 +34,7 @@ const updateProduct = async (id, formData) => {
 
 // sale Products
 const saleProducts = async (id, formData) => {
-  const response = await axios.patch(`${API_URL}/sale/${id}`, formData);
+  const response = await axios.patch(`${API_URL}sale/${id}`, formData);
   return response.data;
 };
 
