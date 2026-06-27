@@ -52,7 +52,7 @@ import SaleProductReport from './pages/report/sale/SaleProductReport.js';
 import MaxSold from './pages/report/maxsale/MaxSold.js';
 import MinSold from './pages/report/minsale/MinSales.js';
 
-import Test from './pages/new/sale-Invoice/MobileSalePage.jsx';
+import Test from './pages/new/purchase-Invoice/PurchaseStock.js';
 
 // expense
 import ExpenseReport from './pages/report/expense/expense.js';

@@ -1,20 +1,22 @@
-require("dotenv").config();
-const express = require("express");
-const mongoose = require("mongoose");
-const bodyParser = require("body-parser");
-const cors = require("cors");
-const userRoute = require("./routes/userRoute");
-const productRoute = require("./routes/productRoute");
-const contactRoute = require("./routes/contactRoute");
-const saleRoute = require("./routes/saleRoute");
-const productTrashRoute = require("./routes/productTrashRoute");
-const saleTrashRoute = require("./routes/saleTrashRoute");
-const expenseRoute = require("./routes/ExpenseRoute");
-const loanRoute = require("./routes/loanRoute");
-const reportRoute = require("./routes/reportRoute");
-const sampleRoute = require("./routes/sampleRoute");
-const errorHandler = require("./middleWare/errorMiddleware");
-const cookieParser = require("cookie-parser");
+require('dotenv').config();
+const express = require('express');
+const mongoose = require('mongoose');
+const bodyParser = require('body-parser');
+const cors = require('cors');
+const userRoute = require('./routes/userRoute');
+const productRoute = require('./routes/productRoute');
+const contactRoute = require('./routes/contactRoute');
+const saleRoute = require('./routes/saleRoute');
+const productTrashRoute = require('./routes/productTrashRoute');
+const saleTrashRoute = require('./routes/saleTrashRoute');
+const expenseRoute = require('./routes/ExpenseRoute');
+const loanRoute = require('./routes/loanRoute');
+const reportRoute = require('./routes/reportRoute');
+const sampleRoute = require('./routes/sampleRoute');
+const errorHandler = require('./middleWare/errorMiddleware');
+const cookieParser = require('cookie-parser');
+
+const invoiceSale = require('./routes/invoiceSaleRoute');
 
 const app = express();
 
@@ -29,27 +31,28 @@ app.use(
 app.use(bodyParser.json());
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: 'http://localhost:5173',
     credentials: true,
   })
 );
-app.use(express.static("uploads"));
+app.use(express.static('uploads'));
 
 // Routes Middleware
-app.use("/api/users", userRoute);
-app.use("/api/products", productRoute);
-app.use("/api/contactus", contactRoute);
-app.use("/api/sale", saleRoute);
-app.use("/api/trash", productTrashRoute);
-app.use("/api/saletrash", saleTrashRoute);
-app.use("/api/expense", expenseRoute);
-app.use("/api/loan", loanRoute);
-app.use("/api/report", reportRoute);
-app.use("/sample", sampleRoute);
+app.use('/api/users', userRoute);
+app.use('/api/products', productRoute);
+app.use('/api/contactus', contactRoute);
+app.use('/api/sale', saleRoute);
+app.use('/api/trash', productTrashRoute);
+app.use('/api/saletrash', saleTrashRoute);
+app.use('/api/expense', expenseRoute);
+app.use('/api/loan', loanRoute);
+app.use('/api/report', reportRoute);
+app.use('/api/invoice-sale', invoiceSale);
+// app.use('/sample', sampleRoute);
 
 // Routes
-app.get("/", (req, res) => {
-  res.send("Home Page");
+app.get('/', (req, res) => {
+  res.send('Home Page');
 });
 
 // Error Middleware

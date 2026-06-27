@@ -1,16 +1,16 @@
-const asyncHandler = require("express-async-handler");
-const saleListModel = require("../models/saleListModel");
-const saleModel = require("../models/saleModel");
-const trashModel = require("../models/ProductTrashModel");
-const Product = require("../models/productModel");
-const getCurDate = require("../utils/getCurDate");
+const asyncHandler = require('express-async-handler');
+const saleListModel = require('../models/saleListModel');
+const saleModel = require('../models/saleModel');
+const trashModel = require('../models/ProductTrashModel');
+const Product = require('../models/productModel');
+const getCurDate = require('../utils/getCurDate');
 
 // Create Prouct
 const getSaleList = asyncHandler(async (req, res) => {
   const saleList = await saleListModel
     .findOne({ user: req.user.id })
-    .populate("saleProductsList")
-    .sort("-createdAt");
+    .populate('saleProductsList')
+    .sort('-createdAt');
   res.status(200).json(saleList);
 });
 
@@ -35,12 +35,12 @@ const deleteSale = asyncHandler(async (req, res) => {
   // if product doesnt exist
   if (!saleList) {
     res.status(404);
-    throw new Error("Sale not found");
+    throw new Error('Sale not found');
   }
   // Match product to its user
   if (saleList.user.toString() !== req.user.id) {
     res.status(401);
-    throw new Error("User not authorized");
+    throw new Error('User not authorized');
   }
   const foundedSale = await saleModel.findById(req.params.id);
 
@@ -49,13 +49,13 @@ const deleteSale = asyncHandler(async (req, res) => {
     const trashedUser = await saleListModel.findOne({ user: req.user.id });
     trashedUser.saleTrash.push(foundedSale);
     await trashedUser.save();
-    await foundedSale.remove();
+    await foundedSale.deleteOne();
   } else {
     await saleListModel.create({ user: req.user.id });
     const trashedUser = await saleListModel.findOne({ user: req.user.id });
     trashedUser.saleTrash.push(foundedSale);
     await trashedUser.save();
-    await foundedSale.remove();
+    await foundedSale.deleteOne();
   }
 
   await saleListModel.updateOne(
@@ -63,7 +63,7 @@ const deleteSale = asyncHandler(async (req, res) => {
     { $pullAll: { saleProductsList: [{ _id: req.params.id }] } },
     { safe: false }
   );
-  res.status(200).json({ message: "Successfully Deleted" });
+  res.status(200).json({ message: 'Successfully Deleted' });
 });
 
 // Update Product
@@ -72,7 +72,7 @@ const updateSale = asyncHandler(async (req, res) => {
   // Validation;
   if (!quantity || !unitPrice || !totalPrice) {
     res.status(400);
-    throw new Error("Please fill in all fields");
+    throw new Error('Please fill in all fields');
   }
   if (quantity <= 0 || unitPrice <= 0) {
     res.status(400);
@@ -97,11 +97,7 @@ const updateSale = asyncHandler(async (req, res) => {
 
   if (avaliableProduct.quantity + avaliableSale.quantity < quantity) {
     res.status(400);
-    throw new Error(
-      `Avaliable Quantity is ${
-        avaliableProduct.quantity + avaliableSale.quantity
-      }`
-    );
+    throw new Error(`Avaliable Quantity is ${avaliableProduct.quantity + avaliableSale.quantity}`);
   }
 
   if (quantity > avaliableSale.quantity) {
